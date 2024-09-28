@@ -24,17 +24,17 @@ La implementación de esta topología y sus servicios busca no solo afianzar los
 Descripción del diseño de subneteo y asignación de direcciones IP, incluyendo las VLANs configuradas.
 Imagen 1: Tabla de subneteo y asignación de IPs para cada VLAN.
 
-###2.2 Configuración de la Topología de Red
+### 2.2 Configuración de la Topología de Red
 Explicación sobre el montaje de la topología en Cisco Packet Tracer.
 Imagen 2: Captura de pantalla de la topología de red completa en Cisco Packet Tracer.
 
-###2.3 Configuración de Servicios de Red
+### 2.3 Configuración de Servicios de Red
 DHCP: Descripción de la configuración para asignar direcciones IP dinámicamente.
 DNS: Configuración del servidor DNS para la resolución de nombres.
 HTTP: Configuración del servidor web para acceso a la página web personalizada.
 Imágenes 3-5: Capturas de pantalla de las configuraciones de DHCP, DNS, y HTTP respectivamente.
 
-###2.4 Configuración de EIGRP
+### 2.4 Configuración de EIGRP
 Explicación de la configuración del protocolo EIGRP para el enrutamiento entre las subredes.
 Imagen 6: Captura de la configuración de EIGRP en el router.
 
