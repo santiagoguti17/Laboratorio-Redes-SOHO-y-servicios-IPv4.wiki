@@ -1,4 +1,5 @@
 # Implementación de Redes SOHO y Servicios IPv4
+
 ## Resumen
 El laboratorio de Redes SOHO y Servicios IPv4 tiene como objetivo fortalecer los conocimientos sobre redes LAN, WLAN, VLAN, IPv4 y subneteo. En este ejercicio, tuvimos que construir y configurar una red SOHO utilizando tecnologías LAN y WLAN, con interconexión WAN e IPv4, emulada en Cisco Packet Tracer. Se configuraron servicios esenciales como DHCP, DNS y NAT, además de implementar un protocolo de enrutamiento dinámico, EIGRP, para el enrutamiento de paquetes IP entre las redes WAN.
 
@@ -20,9 +21,12 @@ Finalmente, se configuró un servidor web accesible a través de un nombre de do
 La implementación de esta topología y sus servicios busca no solo afianzar los conceptos teóricos, sino también permitir a los estudiantes realizar pruebas y verificar el comportamiento del flujo de datos en tiempo real, mediante el uso de herramientas como simuladores de tráfico y análisis de paquetes de red.
 
 ## 2. Metodología
-### 2.1 Diseño del Esquema de Direccionamiento
-Descripción del diseño de subneteo y asignación de direcciones IP, incluyendo las VLANs configuradas.
-Imagen 1: Tabla de subneteo y asignación de IPs para cada VLAN.
+
+### 2.1 Diseño del Esquema de Direccionamiento 
+El diseño de direccionamiento IPv4 se basó en los requisitos de cada VLAN, garantizando suficiente capacidad para los hosts de cada red. Para cumplir con estos requisitos, se utilizaron diferentes tamaños de subredes. Las VLAN 20 y 40, que requieren soporte para hasta 1022 hosts, se configuraron con máscaras de subred /22, mientras que las VLAN 55 y 99, con una capacidad máxima de 254 hosts, se configuraron con máscaras de subred /24.
+
+La siguiente tabla resume el esquema de direccionamiento utilizado para cada VLAN, incluidas las direcciones de red, direcciones de broadcast, y las primeras direcciones IP utilizables en cada subred.
+
 
 ### 2.2 Configuración de la Topología de Red
 Explicación sobre el montaje de la topología en Cisco Packet Tracer.
