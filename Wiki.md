@@ -27,6 +27,30 @@ El diseño de direccionamiento IPv4 se basó en los requisitos de cada VLAN, gar
 
 La siguiente tabla resume el esquema de direccionamiento utilizado para cada VLAN, incluidas las direcciones de red, direcciones de broadcast, y las primeras direcciones IP utilizables en cada subred.
 
+Tabla de subneteo
+
+![subneteo](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/tabla%20de%20subneteo.png)
+
+Información de direcciones IP de las VLANs de cada switch
+
+Switch 1
+
+![sw1](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/sw1-vlans.png)
+
+Switch 2
+
+![sw2](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/sw2-vlans.png)
+
+Switch 3
+
+![sw3](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/sw3-vlans.png)
+
+Switch 4
+
+![sw4](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/sw4-vlans.png)
+
+
+
 
 ### 2.2 Configuración de la Topología de Red
 Explicación sobre el montaje de la topología en Cisco Packet Tracer.
