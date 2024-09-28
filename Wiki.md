@@ -1,71 +1,61 @@
-Implementación de Redes SOHO y Servicios IPv4
-Resumen
-Este documento presenta el proceso de configuración y verificación de una red SOHO utilizando Cisco Packet Tracer. Se describe el diseño de la topología de red, la configuración de servicios como DHCP, DNS, HTTP y el protocolo de enrutamiento EIGRP. Finalmente, se verificó la conectividad y funcionamiento de la red implementada.
+# Implementación de Redes SOHO y Servicios IPv4
+## Resumen
+El laboratorio de Redes SOHO y Servicios IPv4 tiene como objetivo fortalecer los conocimientos sobre redes LAN, WLAN, VLAN, IPv4 y subneteo. En este ejercicio, tuvimos que construir y configurar una red SOHO utilizando tecnologías LAN y WLAN, con interconexión WAN e IPv4, emulada en Cisco Packet Tracer. Se configuraron servicios esenciales como DHCP, DNS y NAT, además de implementar un protocolo de enrutamiento dinámico, EIGRP, para el enrutamiento de paquetes IP entre las redes WAN.
+La topología de la red incluyó múltiples VLANs para gestionar hasta 1022 dispositivos en las VLAN 20 y 40, y 254 dispositivos en las VLAN 55 y 99. Se configuró un servicio de navegación HTTP para acceder a una página web personalizada a través de un servidor DNS y se analizaron los flujos de datos utilizando el simulador de Cisco Packet Tracer.
+Durante el proceso, se configuraron y verificaron las VLANs, la asignación de direcciones IP mediante DHCP, el enrutamiento dinámico con EIGRP, y la conectividad entre dispositivos de la misma y diferentes VLANs. Finalmente, se documentaron los resultados, los retos encontrados durante el desarrollo del laboratorio, y las conclusiones obtenidas.
 
 1. Introducción
-En este laboratorio, se desarrolló una topología de red SOHO que incluye la creación de VLANs y la configuración de servicios como DHCP, DNS y HTTP. Se empleó el protocolo de enrutamiento EIGRP para gestionar el tráfico entre las diferentes subredes. El objetivo principal es garantizar que los dispositivos conectados a la red puedan comunicarse eficazmente y acceder a servicios distribuidos, como un servidor web personalizado.
+En el contexto de las redes empresariales y domésticas de pequeña oficina u oficina en casa (SOHO), es fundamental diseñar e implementar infraestructuras de red que soporten servicios básicos y avanzados de comunicación de datos. El presente laboratorio tiene como objetivo consolidar los conocimientos relacionados con la construcción y configuración de redes SOHO, utilizando tecnologías LAN, WLAN y WAN, interconectadas a través de la pila de protocolos IPv4.
+El laboratorio se desarrolló utilizando el simulador Cisco Packet Tracer, que permite emular la topología física y lógica de la red, así como configurar los dispositivos de red como switches, routers, controladores inalámbricos, puntos de acceso y dispositivos terminales. Las redes implementadas están basadas en el protocolo de enrutamiento EIGRP para la distribución y administración del tráfico IP, asegurando conectividad eficiente entre las diversas subredes.
+El ejercicio plantea el desarrollo de una topología de red que incluye múltiples VLANs (Virtual LANs), cada una con diferentes requerimientos de capacidad. En particular, las VLANs 20 y 40 requieren admitir hasta 1022 dispositivos cada una, mientras que las VLANs 55 y 99 están destinadas a un máximo de 254 dispositivos cada una. A cada VLAN se le asignó un esquema de direccionamiento IPv4 adecuado, y se implementaron servicios esenciales como DHCP, DNS, y HTTP, junto con la traducción de direcciones de red (NAT) para la gestión de las conexiones a internet.
+El protocolo de enrutamiento EIGRP se seleccionó por su capacidad para optimizar el enrutamiento en redes de tamaño medio, como las que típicamente se encuentran en entornos SOHO. El enrutamiento dinámico garantiza que los paquetes IP sean correctamente encaminados entre las distintas VLANs y redes externas, sin necesidad de configuraciones estáticas de rutas.
+Finalmente, se configuró un servidor web accesible a través de un nombre de dominio gestionado por un servidor DNS dentro de la red SOHO. Este servicio de navegación basado en HTTP permite a todos los usuarios de la red acceder a una página web personalizada, simulando un entorno empresarial básico donde los servicios de red se integran de manera fluida.
+La implementación de esta topología y sus servicios busca no solo afianzar los conceptos teóricos, sino también permitir a los estudiantes realizar pruebas y verificar el comportamiento del flujo de datos en tiempo real, mediante el uso de herramientas como simuladores de tráfico y análisis de paquetes de red.
 
 2. Metodología
-2.1 Diseño del esquema de direccionamiento IPv4
-El diseño del esquema de direccionamiento se basó en las necesidades específicas de las VLANs, que incluyen 1022 hosts para las VLANs 20 y 40, y 254 hosts para las VLANs 55 y 99. La tabla de subneteo se diseñó siguiendo los principios de eficiencia en el uso de direcciones IP.
+2.1 Diseño del Esquema de Direccionamiento
+Descripción del diseño de subneteo y asignación de direcciones IP, incluyendo las VLANs configuradas.
+Imagen 1: Tabla de subneteo y asignación de IPs para cada VLAN.
 
-2.2 Configuración de la topología
-La red se configuró utilizando Cisco Packet Tracer. Se implementaron routers Cisco 2811 y switches 2960, además de un Wireless LAN Controller (WLC) 3504 para la conectividad inalámbrica. Los dispositivos finales incluyeron PCs, laptops, impresoras y smartphones. A cada dispositivo se le asignó una dirección IP de acuerdo con la VLAN a la que pertenece, y se configuraron las interfaces de red con los comandos adecuados.
+2.2 Configuración de la Topología de Red
+Explicación sobre el montaje de la topología en Cisco Packet Tracer.
+Imagen 2: Captura de pantalla de la topología de red completa en Cisco Packet Tracer.
 
-2.3 Configuración de servicios de red
-DHCP se configuró para asignar dinámicamente direcciones IP en las VLANs 20 y 40. La VLAN 55 se configuró con direcciones IP estáticas para los servidores.
-DNS se configuró para permitir la resolución de nombres de dominio. El servidor DNS gestionaba el dominio personalizado utilizado en el laboratorio.
-HTTP se implementó en un servidor web para permitir que todos los dispositivos de la red accedieran a una página web personalizada.
+2.3 Configuración de Servicios de Red
+DHCP: Descripción de la configuración para asignar direcciones IP dinámicamente.
+DNS: Configuración del servidor DNS para la resolución de nombres.
+HTTP: Configuración del servidor web para acceso a la página web personalizada.
+Imágenes 3-5: Capturas de pantalla de las configuraciones de DHCP, DNS, y HTTP respectivamente.
+
 2.4 Configuración de EIGRP
-El protocolo de enrutamiento EIGRP se habilitó para gestionar el tráfico entre las diferentes subredes. Se configuró en los routers de la red con los siguientes comandos:
-
-bash
-Copy code
-Router(config)# router eigrp 1
-Router(config-router)# network 192.168.20.0
-Router(config-router)# network 192.168.40.0
-2.5 Verificación de la configuración
-La verificación del funcionamiento de la red se llevó a cabo mediante pruebas de ping entre dispositivos de la misma VLAN y de VLANs diferentes. Además, se verificó que todos los dispositivos pudieran acceder a la página web alojada en el servidor HTTP a través del servidor DNS.
+Explicación de la configuración del protocolo EIGRP para el enrutamiento entre las subredes.
+Imagen 6: Captura de la configuración de EIGRP en el router.
 
 3. Resultados de Configuración y Verificación
 3.1 Configuración de VLANs
-Se crearon y configuraron las VLANs correspondientes utilizando los siguientes comandos:
+Descripción de la creación y configuración de las VLANs en los switches.
+Imagen 7: Captura de pantalla de la configuración de las VLANs en el switch.
 
-bash
-Copy code
-Switch(config)# vlan 20
-Switch(config-vlan)# name Guest
-Switch(config)# vlan 40
-Switch(config-vlan)# name Internal
-Switch(config)# vlan 55
-Switch(config-vlan)# name Server
-Switch(config)# vlan 99
-Switch(config-vlan)# name Native
-3.2 Servicios DHCP y DNS
-El servicio DHCP fue configurado para asignar direcciones IP en las VLANs 20 y 40 de forma dinámica, y DNS para gestionar la resolución de nombres de dominio:
+3.2 Verificación de Servicios DHCP y DNS
+Verificación de la correcta asignación de direcciones IP mediante DHCP y la resolución de nombres mediante DNS.
+Imagen 8: Captura de la tabla de direcciones asignadas por DHCP.
 
-bash
-Copy code
-Router(config)# ip dhcp pool VLAN20
-Router(dhcp-config)# network 192.168.20.0 255.255.254.0
-Router(dhcp-config)# dns-server 192.168.55.10
-3.3 Verificación del enrutamiento EIGRP
-El protocolo EIGRP fue verificado con éxito, asegurando la correcta conectividad entre las VLANs. Las pruebas de ping confirmaron la comunicación entre los dispositivos.
+3.3 Verificación del Enrutamiento EIGRP
+Descripción de la verificación de la conectividad entre VLANs a través de EIGRP.
+Imagen 9: Captura de pantalla del ping exitoso entre dispositivos de diferentes VLANs.
 
 3.4 Pruebas de Conectividad
-Las pruebas de conectividad mediante ping entre dispositivos de las mismas y diferentes VLANs mostraron resultados satisfactorios. Todos los dispositivos de la red pudieron acceder a la página web personalizada a través del servidor DNS.
+Descripción de las pruebas realizadas para asegurar la conectividad entre dispositivos de la misma y diferentes VLANs, así como el acceso al servidor web.
+Imagen 10: Captura de pantalla de la página web accedida desde un dispositivo dentro de la red.
 
-4. Preguntas del Procedimiento
-¿Se requiere asignación dinámica o estática? Se utilizó asignación dinámica mediante DHCP en las VLANs 20 y 40, mientras que en la VLAN 55 se usó asignación estática para los servidores.
-
-¿Qué dispositivos deben tener acceso a la página web personalizada? Todos los dispositivos dentro de la red SOHO tienen acceso a la página web alojada en el servidor HTTP mediante el dominio configurado en el servidor DNS.
+4. Respuestas a las Preguntas del Procedimiento
+Respuestas a las preguntas formuladas en la guía del laboratorio, relacionadas con la configuración de direccionamiento, servicios y pruebas de conectividad.
 
 5. Retos Presentados
-El principal reto fue asegurar la correcta interconectividad entre las VLANs. Inicialmente, hubo problemas en la configuración de EIGRP, los cuales fueron solucionados ajustando la configuración en los routers para incluir correctamente todas las redes.
+Descripción de los principales desafíos encontrados durante el desarrollo de la práctica y cómo fueron superados (e.g., problemas con la configuración EIGRP, VLANs o servicios de red).
 
 6. Conclusiones
-La red SOHO fue configurada con éxito y su funcionalidad fue verificada mediante pruebas de conectividad. La implementación de EIGRP garantizó la correcta gestión del tráfico entre las diferentes VLANs. Los servicios DHCP, DNS y HTTP funcionaron adecuadamente, permitiendo la asignación dinámica de direcciones IP y el acceso a la página web personalizada. Se recomienda mantener una documentación detallada de cada paso del proceso de configuración para facilitar futuras modificaciones.
+Resumen de las conclusiones obtenidas del ejercicio, resaltando las lecciones aprendidas y las recomendaciones para futuras implementaciones de redes similares.
 
 7. Referencias
-[1] J. M. Aranda, “Cisco Switch - Basic configuration,” Slides. Disponible en OneNote.
-[2] C. E. Hernández, Notas de clase: Configuración de redes SOHO.
+Listado de referencias utilizadas para el desarrollo del laboratorio, citadas en el formato IEEE.
