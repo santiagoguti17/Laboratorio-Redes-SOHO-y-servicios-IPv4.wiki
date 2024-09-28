@@ -6,7 +6,7 @@ La topología de la red incluyó múltiples VLANs para gestionar hasta 1022 disp
 
 Durante el proceso, se configuraron y verificaron las VLANs, la asignación de direcciones IP mediante DHCP, el enrutamiento dinámico con EIGRP, y la conectividad entre dispositivos de la misma y diferentes VLANs. Finalmente, se documentaron los resultados, los retos encontrados durante el desarrollo del laboratorio, y las conclusiones obtenidas.
 
-1. Introducción
+## 1. Introducción
 En el contexto de las redes empresariales y domésticas de pequeña oficina u oficina en casa (SOHO), es fundamental diseñar e implementar infraestructuras de red que soporten servicios básicos y avanzados de comunicación de datos. El presente laboratorio tiene como objetivo consolidar los conocimientos relacionados con la construcción y configuración de redes SOHO, utilizando tecnologías LAN, WLAN y WAN, interconectadas a través de la pila de protocolos IPv4.
 
 El laboratorio se desarrolló utilizando el simulador Cisco Packet Tracer, que permite emular la topología física y lógica de la red, así como configurar los dispositivos de red como switches, routers, controladores inalámbricos, puntos de acceso y dispositivos terminales. Las redes implementadas están basadas en el protocolo de enrutamiento EIGRP para la distribución y administración del tráfico IP, asegurando conectividad eficiente entre las diversas subredes.
@@ -19,50 +19,50 @@ Finalmente, se configuró un servidor web accesible a través de un nombre de do
 
 La implementación de esta topología y sus servicios busca no solo afianzar los conceptos teóricos, sino también permitir a los estudiantes realizar pruebas y verificar el comportamiento del flujo de datos en tiempo real, mediante el uso de herramientas como simuladores de tráfico y análisis de paquetes de red.
 
-2. Metodología
-2.1 Diseño del Esquema de Direccionamiento
+## 2. Metodología
+### 2.1 Diseño del Esquema de Direccionamiento
 Descripción del diseño de subneteo y asignación de direcciones IP, incluyendo las VLANs configuradas.
 Imagen 1: Tabla de subneteo y asignación de IPs para cada VLAN.
 
-2.2 Configuración de la Topología de Red
+###2.2 Configuración de la Topología de Red
 Explicación sobre el montaje de la topología en Cisco Packet Tracer.
 Imagen 2: Captura de pantalla de la topología de red completa en Cisco Packet Tracer.
 
-2.3 Configuración de Servicios de Red
+###2.3 Configuración de Servicios de Red
 DHCP: Descripción de la configuración para asignar direcciones IP dinámicamente.
 DNS: Configuración del servidor DNS para la resolución de nombres.
 HTTP: Configuración del servidor web para acceso a la página web personalizada.
 Imágenes 3-5: Capturas de pantalla de las configuraciones de DHCP, DNS, y HTTP respectivamente.
 
-2.4 Configuración de EIGRP
+###2.4 Configuración de EIGRP
 Explicación de la configuración del protocolo EIGRP para el enrutamiento entre las subredes.
 Imagen 6: Captura de la configuración de EIGRP en el router.
 
-3. Resultados de Configuración y Verificación
-3.1 Configuración de VLANs
+## 3. Resultados de Configuración y Verificación
+### 3.1 Configuración de VLANs
 Descripción de la creación y configuración de las VLANs en los switches.
 Imagen 7: Captura de pantalla de la configuración de las VLANs en el switch.
 
-3.2 Verificación de Servicios DHCP y DNS
+### 3.2 Verificación de Servicios DHCP y DNS
 Verificación de la correcta asignación de direcciones IP mediante DHCP y la resolución de nombres mediante DNS.
 Imagen 8: Captura de la tabla de direcciones asignadas por DHCP.
 
-3.3 Verificación del Enrutamiento EIGRP
+### 3.3 Verificación del Enrutamiento EIGRP
 Descripción de la verificación de la conectividad entre VLANs a través de EIGRP.
 Imagen 9: Captura de pantalla del ping exitoso entre dispositivos de diferentes VLANs.
 
-3.4 Pruebas de Conectividad
+### 3.4 Pruebas de Conectividad
 Descripción de las pruebas realizadas para asegurar la conectividad entre dispositivos de la misma y diferentes VLANs, así como el acceso al servidor web.
 Imagen 10: Captura de pantalla de la página web accedida desde un dispositivo dentro de la red.
 
-4. Respuestas a las Preguntas del Procedimiento
+## 4. Respuestas a las Preguntas del Procedimiento
 Respuestas a las preguntas formuladas en la guía del laboratorio, relacionadas con la configuración de direccionamiento, servicios y pruebas de conectividad.
 
-5. Retos Presentados
+## 5. Retos Presentados
 Descripción de los principales desafíos encontrados durante el desarrollo de la práctica y cómo fueron superados (e.g., problemas con la configuración EIGRP, VLANs o servicios de red).
 
-6. Conclusiones
+## 6. Conclusiones
 Resumen de las conclusiones obtenidas del ejercicio, resaltando las lecciones aprendidas y las recomendaciones para futuras implementaciones de redes similares.
 
-7. Referencias
+## 7. Referencias
 Listado de referencias utilizadas para el desarrollo del laboratorio, citadas en el formato IEEE.
