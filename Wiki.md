@@ -88,7 +88,7 @@ Cada switch fue configurado con las VLANs correspondientes, como se muestra a co
 
 La configuración de las VLANs en los switches se realizó con los siguientes comandos (ejemplo para VLAN 20):
 
-```plaintext
+```
 Switch(config)# vlan 20
 Switch(config-vlan)# name Guest
 Switch(config)# interface range fa0/1-3
@@ -99,6 +99,7 @@ Switch(config-if-range)# switchport access vlan 20
 ### 2.3 Configuración de Servicios de Red
 
 **2.3.1 Configuración del Servicio DHCP**
+
 El servicio DHCP se configuró en el servidor para asignar dinámicamente direcciones IP a los dispositivos en las VLANs 20, 40, 55 y 99. Se configuraron cuatro "pools" diferentes de direcciones IP, uno para cada VLAN, con los siguientes parámetros:
 
 **Configuración DHCP**
@@ -106,6 +107,7 @@ El servicio DHCP se configuró en el servidor para asignar dinámicamente direcc
 ![DHCP](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/DHCP%20config.png)
 
 **2.3.2 Configuración del Servicio DNS**
+
 El servidor DNS fue configurado para resolver nombres de dominio internos, permitiendo a los dispositivos en la red SOHO acceder a servicios mediante nombres en lugar de direcciones IP. Se añadió una entrada DNS para resolver el dominio personalizado.
 
 **Configuración DNS**
@@ -113,6 +115,7 @@ El servidor DNS fue configurado para resolver nombres de dominio internos, permi
 ![DNS](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/DNS%20config.png)
 
 **2.3.3 Configuración del Servicio HTTP**
+
 El servicio HTTP fue habilitado en el servidor web para alojar una página web personalizada a la que pueden acceder todos los dispositivos de la red a través del dominio gestionado por el servidor DNS. Se configuró para aceptar conexiones en el puerto 80, que es el puerto estándar para tráfico HTTP.
 
 **Configuración HTTP**
@@ -189,9 +192,85 @@ network 11.31.11.8 0.0.0.3
 ```
 
 ## 3. Resultados de Configuración y Verificación
+
 ### 3.1 Configuración de VLANs
-Descripción de la creación y configuración de las VLANs en los switches.
-Imagen 7: Captura de pantalla de la configuración de las VLANs en el switch.
+
+Una vez configuradas las VLANs en los switches, es crucial verificar que la segmentación del tráfico se ha implementado correctamente. Esto se puede hacer con los siguientes comandos:
+
+**3.1.1 Comandos para Verificar la Configuración de VLANs en los Switches**
+
+**Mostrar las VLANs Configuradas en el Switch**
+
+Este comando lista todas las VLANs configuradas en el switch, junto con los puertos asignados a cada VLAN.
+
+```
+Switch# show vlan brief
+```
+Este comando te permitirá ver si las VLANs 20, 40, 55 y 99 están correctamente configuradas y si los puertos están asociados a la VLAN correcta.
+
+**Verificar las Interfaces Trunk (Enlaces entre Switches)**
+
+Este comando muestra el estado de los enlaces trunk, que son esenciales para permitir el tráfico entre VLANs a través de diferentes switches.
+
+```
+Switch# show interfaces trunk
+```
+
+El comando permite verificar si los enlaces trunk están permitiendo el tráfico de todas las VLANs necesarias (20, 40, 55, 99).
+
+**Verificar la Tabla de Enrutamiento de VLANs (VTP)**
+
+Si estás usando el protocolo de VTP (VLAN Trunking Protocol) para administrar las VLANs en toda la red, este comando te ayudará a verificar el estado.
+
+```
+Switch# show vtp status
+```
+
+**Verificar los Puertos Asignados a una VLAN Específica**
+
+Si se desea verificar qué puertos están asignados a una VLAN específica (por ejemplo, VLAN 20), puedes utilizar el siguiente comando.
+
+```
+Switch# show vlan id 20
+```
+
+**3.1.2 Comandos para Verificar la Conectividad entre VLANs**
+
+**Comprobar la Conectividad de los Dispositivos dentro de la Misma VLAN**
+
+Se ejecuta un ping entre dos dispositivos que pertenezcan a la misma VLAN. Este comando debe ejecutarse desde un dispositivo conectado a la red:
+
+```
+PC> ping 172.22.0.x
+```
+
+Si los dispositivos responden, significa que están correctamente configurados dentro de la misma VLAN.
+
+**Comprobar la Conectividad entre Dispositivos de Diferentes VLANs**
+
+Para verificar la conectividad entre VLANs, también se puede usar el comando ping entre dispositivos que estén en VLANs distintas, siempre que se haya configurado el enrutamiento inter-VLAN correctamente.
+
+```
+PC> ping 172.22.4.x
+```
+
+**Verificar la Configuración de Enrutamiento entre VLANs en el Router**
+
+En caso de que se tenga un router configurado para enrutamiento inter-VLAN, puedes verificar su configuración con este comando:
+
+```
+Router# show ip route
+```
+
+**3.1.3 Comando para Verificar el Estado del Protocolo STP (Spanning Tree Protocol)**
+
+El protocolo STP es crucial para prevenir bucles en la red. Para verificar el estado del STP y asegurarte de que está configurado correctamente en los switches:
+
+```
+Switch# show spanning-tree
+```
+
+Este comando permitirá verificar si el protocolo STP está activo y qué switch ha sido elegido como bridge root (puente raíz) en la red.
 
 ### 3.2 Verificación de Servicios DHCP y DNS
 Verificación de la correcta asignación de direcciones IP mediante DHCP y la resolución de nombres mediante DNS.
