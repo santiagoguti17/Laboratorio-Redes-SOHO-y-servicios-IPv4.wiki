@@ -1,24 +1,23 @@
 # **Implementación de Redes SOHO y Servicios IPv4**
-[2]
 ## **Resumen**
-El laboratorio de Redes SOHO y Servicios IPv4 tiene como objetivo fortalecer los conocimientos sobre redes LAN, WLAN, VLAN, IPv4 y subneteo. En este ejercicio, tuvimos que construir y configurar una red SOHO utilizando tecnologías LAN y WLAN, con interconexión WAN e IPv4, emulada en Cisco Packet Tracer. Se configuraron servicios esenciales como DHCP, DNS y NAT, además de implementar un protocolo de enrutamiento dinámico, EIGRP, para el enrutamiento de paquetes IP entre las redes WAN [1].
+El laboratorio de Redes SOHO y Servicios IPv4 tiene como objetivo fortalecer los conocimientos sobre redes LAN, WLAN, VLAN, IPv4 y subneteo. En este ejercicio, tuvimos que construir y configurar una red SOHO utilizando tecnologías LAN y WLAN, con interconexión WAN e IPv4, emulada en Cisco Packet Tracer. Se configuraron servicios esenciales como DHCP, DNS y NAT, además de implementar un protocolo de enrutamiento dinámico, EIGRP, para el enrutamiento de paquetes IP entre las redes WAN.
 
 La topología de la red incluyó múltiples VLANs para gestionar hasta 1022 dispositivos en las VLAN 20 y 40, y 254 dispositivos en las VLAN 55 y 99. Se configuró un servicio de navegación HTTP para acceder a una página web personalizada a través de un servidor DNS y se analizaron los flujos de datos utilizando el simulador de Cisco Packet Tracer.
 
-Durante el proceso, se configuraron y verificaron las VLANs, la asignación de direcciones IP mediante DHCP, el enrutamiento dinámico con EIGRP, y la conectividad entre dispositivos de la misma y diferentes VLANs. Finalmente, se documentaron los resultados, los retos encontrados durante el desarrollo del laboratorio, y las conclusiones obtenidas[1].
+Durante el proceso, se configuraron y verificaron las VLANs, la asignación de direcciones IP mediante DHCP, el enrutamiento dinámico con EIGRP, y la conectividad entre dispositivos de la misma y diferentes VLANs. Finalmente, se documentaron los resultados, los retos encontrados durante el desarrollo del laboratorio, y las conclusiones obtenidas.
 
 ## **1. Introducción**
 En el contexto de las redes empresariales y domésticas de pequeña oficina u oficina en casa (SOHO), es fundamental diseñar e implementar infraestructuras de red que soporten servicios básicos y avanzados de comunicación de datos. El presente laboratorio tiene como objetivo consolidar los conocimientos relacionados con la construcción y configuración de redes SOHO, utilizando tecnologías LAN, WLAN y WAN, interconectadas a través de la pila de protocolos IPv4 [1].
 
 El laboratorio se desarrolló utilizando el simulador Cisco Packet Tracer, que permite emular la topología física y lógica de la red, así como configurar los dispositivos de red como switches, routers, controladores inalámbricos, puntos de acceso y dispositivos terminales. Las redes implementadas están basadas en el protocolo de enrutamiento EIGRP para la distribución y administración del tráfico IP, asegurando conectividad eficiente entre las diversas subredes.
 
-El ejercicio plantea el desarrollo de una topología de red que incluye múltiples VLANs (Virtual LANs), cada una con diferentes requerimientos de capacidad. En particular, las VLANs 20 y 40 requieren admitir hasta 1022 dispositivos cada una, mientras que las VLANs 55 y 99 están destinadas a un máximo de 254 dispositivos cada una. A cada VLAN se le asignó un esquema de direccionamiento IPv4 adecuado, y se implementaron servicios esenciales como DHCP, DNS, y HTTP, junto con la traducción de direcciones de red (NAT) para la gestión de las conexiones a internet [1].
+El ejercicio plantea el desarrollo de una topología de red que incluye múltiples VLANs (Virtual LANs), cada una con diferentes requerimientos de capacidad. En particular, las VLANs 20 y 40 requieren admitir hasta 1022 dispositivos cada una, mientras que las VLANs 55 y 99 están destinadas a un máximo de 254 dispositivos cada una. A cada VLAN se le asignó un esquema de direccionamiento IPv4 adecuado, y se implementaron servicios esenciales como DHCP, DNS, y HTTP, junto con la traducción de direcciones de red (NAT) para la gestión de las conexiones a internet.
 
-El protocolo de enrutamiento EIGRP se seleccionó por su capacidad para optimizar el enrutamiento en redes de tamaño medio, como las que típicamente se encuentran en entornos SOHO. El enrutamiento dinámico garantiza que los paquetes IP sean correctamente encaminados entre las distintas VLANs y redes externas, sin necesidad de configuraciones estáticas de rutas [2].
+El protocolo de enrutamiento EIGRP se seleccionó por su capacidad para optimizar el enrutamiento en redes de tamaño mediano a grande, como las que típicamente se encuentran en entornos SOHO. El enrutamiento dinámico garantiza que los paquetes IP sean correctamente encaminados entre las distintas VLANs y redes externas, sin necesidad de configuraciones estáticas de rutas [2].
 
-Finalmente, se configuró un servidor web accesible a través de un nombre de dominio gestionado por un servidor DNS dentro de la red SOHO. Este servicio de navegación basado en HTTP permite a todos los usuarios de la red acceder a una página web personalizada, simulando un entorno empresarial básico donde los servicios de red se integran de manera fluida [1].
+Finalmente, se configuró un servidor web accesible a través de un nombre de dominio gestionado por un servidor DNS dentro de la red SOHO. Este servicio de navegación basado en HTTP permite a todos los usuarios de la red acceder a una página web personalizada, simulando un entorno empresarial básico donde los servicios de red se integran de manera fluida.
 
-La implementación de esta topología y sus servicios busca no solo afianzar los conceptos teóricos, sino también permitir a los estudiantes realizar pruebas y verificar el comportamiento del flujo de datos en tiempo real, mediante el uso de herramientas como simuladores de tráfico y análisis de paquetes de red [2].
+La implementación de esta topología y sus servicios busca no solo afianzar los conceptos teóricos, sino también permitir la realización de pruebas y verificación el comportamiento del flujo de datos en tiempo real, mediante el uso de herramientas como simuladores de tráfico y análisis de paquetes de red.
 
 ## **2. Metodología**
 
@@ -51,7 +50,7 @@ La siguiente tabla resume el esquema de direccionamiento utilizado para cada VLA
 
 
 ### 2.2 Configuración de la Topología de Red
-La topología de red fue configurada en Cisco Packet Tracer siguiendo las especificaciones del laboratorio para una red SOHO, la cual incluye interconexiones WAN e IPv4. La configuración empleó diversos dispositivos, entre ellos routers Cisco Serie 2811, switches Cisco 2960, un controlador inalámbrico (WLC) modelo 3504, y un punto de acceso inalámbrico 3702i. La siguiente imagen muestra la topología general de la red [2]:
+La topología de red fue configurada en Cisco Packet Tracer siguiendo las especificaciones del laboratorio para una red SOHO, la cual incluye interconexiones WAN e IPv4. La configuración empleó diversos dispositivos, entre ellos routers Cisco Serie 2811, switches Cisco 2960, un controlador inalámbrico (WLC) modelo 3504, y un punto de acceso inalámbrico 3702i [2]. La siguiente imagen muestra la topología general de la red :
 
 **Imagen de topología**
 
@@ -75,6 +74,7 @@ Controlador Inalámbrico y Punto de Acceso:
 
 El Wireless LAN Controller (WLC) modelo 3504 fue configurado para gestionar la conectividad inalámbrica en la red, permitiendo la conexión de dispositivos móviles como smartphones y laptops.
 El Access Point 3702i se integró con el WLC para proporcionar acceso a los dispositivos inalámbricos, dentro de las VLANs correspondientes.
+
 Servicios de Red:
 
 Se implementaron servicios esenciales como DHCP y DNS en el servidor dedicado para la gestión centralizada de direcciones IP y la resolución de nombres de dominio dentro de la red.
@@ -89,7 +89,7 @@ Cada switch fue configurado con las VLANs correspondientes, como se muestra a co
 * VLAN 55: Destinada a servidores y dispositivos de TI (impresoras).
 * VLAN 99: Configurada como VLAN nativa para el tráfico de administración.
 
-La configuración de las VLANs en los switches se realizó con los siguientes comandos (ejemplo para VLAN 20):
+La configuración de las VLANs en los switches se realizó con los siguientes comandos (ejemplo para dar accesso a VLAN 20):
 
 ```
 Switch(config)# vlan 20
@@ -97,6 +97,12 @@ Switch(config-vlan)# name Guest
 Switch(config)# interface range fa0/1-3
 Switch(config-if-range)# switchport mode access
 Switch(config-if-range)# switchport access vlan 20
+```
+(Ejemplo para establecer interfaz como troncal)
+```
+Switch(config)# interface fa0/5
+Switch(config-if)# switchport mode trunk
+Switch(config-if)# switchport trunk vlan 20,40,55,99
 ```
 
 ### 2.3 Configuración de Servicios de Red
