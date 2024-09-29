@@ -120,8 +120,66 @@ El servicio HTTP fue habilitado en el servidor web para alojar una página web p
 ![HTTP](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/HTTP%20config.png)
 
 ### 2.4 Configuración de EIGRP
-Explicación de la configuración del protocolo EIGRP para el enrutamiento entre las subredes.
-Imagen 6: Captura de la configuración de EIGRP en el router.
+El protocolo EIGRP fue implementado en todos los routers de la red para gestionar el enrutamiento dinámico entre las diferentes redes y VLANs. La configuración se realizó en cada router con las redes correspondientes a las interfaces conectadas, permitiendo el intercambio eficiente de rutas entre los routers de la red SOHO y la red externa a través del ISP.
+
+A continuación se presenta la configuración de EIGRP para cada uno de los routers en la topología.
+
+**2.4.1 Configuración del Router R_SOHO**
+El router R-SOHO fue configurado para intercambiar rutas con el resto de la red a través del protocolo EIGRP, permitiendo el enrutamiento entre las VLANs locales (VLAN 20, VLAN 40, VLAN 55, y VLAN 99) y las redes externas conectadas a través del ISP.
+
+Configuración de EIGRP en R_SOHO:
+
+```
+router eigrp 100
+network 172.22.0.0 0.0.3.255
+network 172.22.4.0 0.0.3.255
+network 172.22.9.0 0.0.0.255
+network 172.22.8.0 0.0.0.255
+network 200.190.6.0
+```
+
+**2.4.2 Configuración del Router ISP_BOG**
+El router R-ISP-BOG gestiona la conexión hacia la red ISP, y fue configurado para intercambiar rutas tanto internas como externas, utilizando las siguientes redes:
+
+Configuración de EIGRP en R_ISP_BOG:
+
+```
+router eigrp 100
+network 200.190.6.0
+network 11.31.11.0 0.0.0.3
+```
+
+**2.4.3 Configuración del Router R_ISP_NET**
+El router R-ISP-NET se encarga de gestionar la red en el lado del ISP. Su configuración incluye redes internas y de enlace hacia otros routers del ISP:
+
+Configuración de EIGRP en R_ISP_NET:
+
+```
+router eigrp 100
+network 11.31.11.0 0.0.0.3
+network 11.31.11.4 0.0.0.3
+```
+
+**2.4.4 Configuración del Router R_Servers**
+El router R-Servers conecta la red SOHO con los servidores de DNS y Web. Su configuración EIGRP permite la propagación de rutas dentro del segmento de servidores:
+
+Configuración de EIGRP en R-Servers:
+
+```
+router eigrp 100
+network 11.31.11.8 0.0.0.3
+network 161.130.7.0 0.0.0.255
+```
+**2.4.5 Configuración del Router ISP_TX**
+El router R-TX conecta varias subredes internas y externas. Se configuraron las redes correspondientes para permitir la comunicación fluida entre todos los routers y dispositivos conectados:
+
+Configuración de EIGRP en R-TX:
+
+```
+router eigrp 100
+network 11.31.11.4 0.0.0.3
+network 11.31.11.8 0.0.0.3
+```
 
 ## 3. Resultados de Configuración y Verificación
 ### 3.1 Configuración de VLANs
