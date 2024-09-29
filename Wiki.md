@@ -411,7 +411,7 @@ Resultado esperado: Si el ping es exitoso, significa que el enrutamiento inter-V
 
 **Justificación**
 
-Esta prueba asegura que el enrutamiento inter-VLAN (a través de EIGRP en este caso) está configurado correctamente y que los dispositivos en diferentes segmentos de red pueden comunicarse sin problemas.
+Esta prueba asegura que el enrutamiento inter-VLAN está configurado correctamente y que los dispositivos en diferentes segmentos de red pueden comunicarse sin problemas.
 
 ## 4. Respuestas a las Preguntas del Procedimiento
 
@@ -487,7 +487,7 @@ Si los dispositivos en diferentes VLANs responden al ping, significa que el enru
 
 **Imagen de confirmación ping al diferente VLAN del PC1 al serverDNS**
 
-![ping diferente VLAN](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/65c5013ebb808237f1b9cb0d48cd3837d8279e34/imagenes/ping%20PC1%20diferente%20VLAN%20.png)
+![ping diferente VLAN](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/Captura%20de%20pantalla%202024-09-29%20113336.png)
 
 **5. Verifique que sea posible hacer Telnet desde un PC a los demás switches y al router R-SOHO. ¿Qué comando TCP/IP debe utilizar? Capture la verificación realizada.**
 
