@@ -325,7 +325,7 @@ El campo "Servidor DNS" debe mostrar la dirección IP del servidor DNS configura
 Desde un dispositivo cliente, se puede usar el comando nslookup para verificar si el servidor DNS está resolviendo correctamente los nombres de dominio.
 
 ```
-PC> nslookup jmalk.net
+PC> nslookup lusara.net
 ```
 
 Si el comando retorna la dirección IP correspondiente al dominio, significa que el servicio DNS está funcionando correctamente.
@@ -335,7 +335,7 @@ Si el comando retorna la dirección IP correspondiente al dominio, significa que
 Para verificar la conectividad y la correcta resolución de nombres, se realiza un ping a un nombre de dominio configurado en el servidor DNS.
 
 ```
-PC> ping jmalk.net
+PC> ping lusara.net
 ```
 
 **3.2.3 Verificación del Servicio HTTP**
@@ -347,7 +347,7 @@ El servicio HTTP proporciona acceso a una página web alojada en el servidor web
 Desde un dispositivo cliente, intenta acceder a la página web alojada en el servidor utilizando un navegador web y el nombre de dominio configurado (o la dirección IP del servidor).
 
 ```
-URL: http://jmalk.net
+URL: http://lusara.net
 ```
 
 Si la página web carga correctamente, el servicio HTTP está funcionando.
@@ -368,6 +368,7 @@ Server# show service http
 ```
 
 ### 3.3 Verificación del Enrutamiento EIGRP
+
 Descripción de la verificación de la conectividad entre VLANs a través de EIGRP.
 Imagen 9: Captura de pantalla del ping exitoso entre dispositivos de diferentes VLANs.
 
