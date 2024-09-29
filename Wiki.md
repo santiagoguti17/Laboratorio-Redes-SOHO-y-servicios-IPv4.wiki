@@ -481,11 +481,11 @@ Si los dispositivos en la misma VLAN responden al ping, significa que la segment
 
 Si los dispositivos en diferentes VLANs responden al ping, significa que el enrutamiento inter-VLAN está configurado correctamente y los dispositivos pueden comunicarse entre sí a través del router.
 
-**Imagen de confirmación ping al mismo VLAN del PC1 al PC2**
+**Imagen de confirmación ping al mismo VLAN del PC1 al PC3**
 
 ![ping misma VLAN](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/Captura%20de%20pantalla%202024-09-29%20113336.png)
 
-**Imagen de confirmación ping al diferente VLAN del PC1 al serverDNS**
+**Imagen de confirmación ping al diferente VLAN del PC1 al PC2**
 
 ![ping diferente VLAN](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/ping%20PC1%20diferente%20VLAN%20.png)
 
