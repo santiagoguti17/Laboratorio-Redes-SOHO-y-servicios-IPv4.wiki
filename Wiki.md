@@ -273,8 +273,99 @@ Switch# show spanning-tree
 Este comando permitirá verificar si el protocolo STP está activo y qué switch ha sido elegido como bridge root (puente raíz) en la red.
 
 ### 3.2 Verificación de Servicios DHCP y DNS
-Verificación de la correcta asignación de direcciones IP mediante DHCP y la resolución de nombres mediante DNS.
-Imagen 8: Captura de la tabla de direcciones asignadas por DHCP.
+
+**3.2.1 Verificación del Servicio DHCP**
+
+El servicio DHCP asigna direcciones IP dinámicamente a los dispositivos en las diferentes VLANs. Para verificar que el servicio esté funcionando correctamente, se pueden realizar las siguientes verificaciones:
+
+**Verificar la asignación de direcciones IP a los dispositivos**
+
+En un dispositivo cliente (como un PC o laptop), se puede verificar si ha recibido correctamente una dirección IP del servidor DHCP con el comando:
+
+```
+PC> ipconfig
+```
+
+Este comando debe mostrar una dirección IP válida dentro del rango asignado a la VLAN correspondiente, junto con la puerta de enlace y el servidor DNS.
+
+**Comprobar los "bindings" de DHCP en el servidor**
+
+En el servidor DHCP, puedes verificar qué direcciones IP han sido asignadas a los dispositivos conectados mediante el siguiente comando:
+
+```
+Server# show ip dhcp binding
+```
+
+Esto te permitirá ver las direcciones IP asignadas y las direcciones MAC de los dispositivos a los que se les ha proporcionado una IP.
+
+**Ping a la puerta de enlace predeterminada**
+
+Una vez que el cliente ha recibido una dirección IP, se debe verificar la conectividad con la puerta de enlace predeterminada para asegurarse de que el DHCP ha proporcionado la configuración de red correcta.
+
+```
+PC> ping 172.22.x.1
+```
+
+**3.2.2 Verificación del Servicio DNS**
+
+El servicio DNS se utiliza para la resolución de nombres de dominio en la red. Para asegurarse de que el servidor DNS está funcionando correctamente, se realiza las siguientes verificaciones:
+
+**Verificar la configuración del DNS en el cliente**
+
+En un dispositivo cliente, se verifica si la configuración DNS ha sido recibida correctamente a través del DHCP con el comando:
+
+```
+PC> ipconfig /all
+```
+
+El campo "Servidor DNS" debe mostrar la dirección IP del servidor DNS configurado en la red.
+
+**Probar la resolución de nombres de dominio**
+
+Desde un dispositivo cliente, se puede usar el comando nslookup para verificar si el servidor DNS está resolviendo correctamente los nombres de dominio.
+
+```
+PC> nslookup jmalk.net
+```
+
+Si el comando retorna la dirección IP correspondiente al dominio, significa que el servicio DNS está funcionando correctamente.
+
+**Ping a un nombre de dominio**
+
+Para verificar la conectividad y la correcta resolución de nombres, se realiza un ping a un nombre de dominio configurado en el servidor DNS.
+
+```
+PC> ping jmalk.net
+```
+
+**3.2.3 Verificación del Servicio HTTP**
+
+El servicio HTTP proporciona acceso a una página web alojada en el servidor web. Para verificar que el servicio HTTP esté funcionando correctamente, realizamos las siguientes verificaciones:
+
+**Acceder al servidor web desde un navegador**
+
+Desde un dispositivo cliente, intenta acceder a la página web alojada en el servidor utilizando un navegador web y el nombre de dominio configurado (o la dirección IP del servidor).
+
+```
+URL: http://jmalk.net
+```
+
+Si la página web carga correctamente, el servicio HTTP está funcionando.
+
+**Verificar la conectividad con el servidor web**
+
+Realiza un ping al servidor web desde un cliente para verificar que el cliente puede conectarse al servidor.
+
+```
+PC> ping 172.22.8.100
+ ```
+**Verificar el estado del servicio HTTP en el servidor**
+
+En el servidor web, se puede verificar si el servicio HTTP está activo y corriendo con el siguiente comando (o desde la interfaz de Packet Tracer):
+
+```
+Server# show service http
+```
 
 ### 3.3 Verificación del Enrutamiento EIGRP
 Descripción de la verificación de la conectividad entre VLANs a través de EIGRP.
