@@ -29,7 +29,7 @@ La siguiente tabla resume el esquema de direccionamiento utilizado para cada VLA
 
 **Tabla de subneteo**
 
-![subneteo](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/tabla%20de%20subneteo.png)
+![subneteo](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/subneteo.png)
 
 **Información de direcciones IP de las VLANs de cada switch**
 
@@ -87,6 +87,7 @@ Cada switch fue configurado con las VLANs correspondientes, como se muestra a co
 * VLAN 99: Configurada como VLAN nativa para el tráfico de administración.
 
 La configuración de las VLANs en los switches se realizó con los siguientes comandos (ejemplo para VLAN 20):
+
 ```plaintext
 Switch(config)# vlan 20
 Switch(config-vlan)# name Guest
@@ -96,10 +97,27 @@ Switch(config-if-range)# switchport access vlan 20
 ```
 
 ### 2.3 Configuración de Servicios de Red
-DHCP: Descripción de la configuración para asignar direcciones IP dinámicamente.
-DNS: Configuración del servidor DNS para la resolución de nombres.
-HTTP: Configuración del servidor web para acceso a la página web personalizada.
-Imágenes 3-5: Capturas de pantalla de las configuraciones de DHCP, DNS, y HTTP respectivamente.
+
+**2.3.1 Configuración del Servicio DHCP**
+El servicio DHCP se configuró en el servidor para asignar dinámicamente direcciones IP a los dispositivos en las VLANs 20, 40, 55 y 99. Se configuraron cuatro "pools" diferentes de direcciones IP, uno para cada VLAN, con los siguientes parámetros:
+
+**Configuración DHCP**
+
+![DHCP](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/DHCP%20config.png)
+
+**2.3.2 Configuración del Servicio DNS**
+El servidor DNS fue configurado para resolver nombres de dominio internos, permitiendo a los dispositivos en la red SOHO acceder a servicios mediante nombres en lugar de direcciones IP. Se añadió una entrada DNS para resolver el dominio personalizado.
+
+**Configuración DNS**
+
+![DNS](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/DNS%20config.png)
+
+**2.3.3 Configuración del Servicio HTTP**
+El servicio HTTP fue habilitado en el servidor web para alojar una página web personalizada a la que pueden acceder todos los dispositivos de la red a través del dominio gestionado por el servidor DNS. Se configuró para aceptar conexiones en el puerto 80, que es el puerto estándar para tráfico HTTP.
+
+**Configuración HTTP**
+
+![HTTP](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/HTTP%20config.png)
 
 ### 2.4 Configuración de EIGRP
 Explicación de la configuración del protocolo EIGRP para el enrutamiento entre las subredes.
