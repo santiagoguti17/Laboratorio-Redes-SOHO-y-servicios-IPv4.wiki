@@ -369,21 +369,270 @@ Server# show service http
 
 ### 3.3 Verificación del Enrutamiento EIGRP
 
-Descripción de la verificación de la conectividad entre VLANs a través de EIGRP.
-Imagen 9: Captura de pantalla del ping exitoso entre dispositivos de diferentes VLANs.
+El protocolo EIGRP se configuró en todos los routers de la red SOHO para facilitar el enrutamiento dinámico entre las VLANs y otras redes conectadas al ISP. Para asegurarnos de que el enrutamiento EIGRP está funcionando correctamente, realizaremos las siguientes dos verificaciones:
+
+**3.3.1 Verificación de las Vecindades EIGRP**
+
+El primer paso es asegurarse de que los routers EIGRP han establecido vecindades con los routers vecinos. Esto significa que los routers pueden intercambiar rutas entre sí. Puedes usar el siguiente comando para verificar el estado de las vecindades:
+
+```
+Router# show ip eigrp neighbors
+```
+
+Este comando mostrará una lista de los routers vecinos con los que se ha establecido una relación EIGRP. Si ves los vecinos esperados, significa que EIGRP está funcionando correctamente y que los routers están intercambiando rutas.
+
+**3.3.2 Verificación de la Tabla de Rutas**
+
+Una vez confirmada la vecindad EIGRP, es importante verificar que las rutas aprendidas a través de EIGRP han sido correctamente añadidas a la tabla de enrutamiento del router. Para ello, utilizamos el siguiente comando:
+
+```
+Router# show ip route eigrp
+```
+
+Este comando mostrará todas las rutas que el router ha aprendido a través de EIGRP. Si las redes de todas las VLANs y otras redes externas están presentes en la tabla de rutas, esto confirma que EIGRP está funcionando y que los routers están encaminando el tráfico correctamente.
 
 ### 3.4 Pruebas de Conectividad
-Descripción de las pruebas realizadas para asegurar la conectividad entre dispositivos de la misma y diferentes VLANs, así como el acceso al servidor web.
-Imagen 10: Captura de pantalla de la página web accedida desde un dispositivo dentro de la red.
+
+El objetivo de las pruebas de conectividad es verificar que los dispositivos dentro de la red puedan comunicarse entre sí, tanto dentro de la misma VLAN como entre diferentes VLANs. Estas pruebas aseguran que la configuración de las VLANs y el enrutamiento inter-VLAN a través de EIGRP se han implementado correctamente.
+
+**3.4.1 Pruebas de Conectividad dentro de la misma VLAN**
+
+Para verificar la conectividad entre dispositivos que pertenecen a la misma VLAN, se puede utilizar el comando ping. Esta prueba asegura que los dispositivos dentro de una misma VLAN pueden comunicarse directamente sin problemas.
+
+**Comando**
+
+Desde un dispositivo conectado a una VLAN, realiza un ping a otro dispositivo dentro de la misma VLAN. Por ejemplo, si tienes dos PCs en la VLAN 20:
+
+```
+PC1> ping 172.22.0.10
+```
+
+**Resultado esperado**
+
+Si el ping es exitoso, significa que los dispositivos dentro de la VLAN 20 están correctamente configurados y pueden comunicarse entre sí.
+
+**Justificación**
+
+Este tipo de prueba asegura que los switches han configurado correctamente las VLANs y que no hay problemas de conectividad en la capa 2 (enlace de datos).
+
+**3.4.2 Pruebas de Conectividad entre VLANs (Inter-VLAN Routing)**
+
+Para verificar la conectividad entre dispositivos de diferentes VLANs, es necesario comprobar que el enrutamiento inter-VLAN está funcionando correctamente. Esto se hace mediante un ping entre dispositivos en VLANs diferentes, lo cual requiere que el enrutamiento a nivel de capa 3 (enrutamiento) esté correctamente configurado.
+
+**Comando**
+
+Desde un dispositivo en una VLAN, realiza un ping a un dispositivo en otra VLAN. Por ejemplo, realiza un ping desde un PC en la VLAN 20 a un PC en la VLAN 40:
+
+```
+PC1> ping 172.22.4.10
+```
+
+Resultado esperado: Si el ping es exitoso, significa que el enrutamiento inter-VLAN está funcionando correctamente, lo que confirma que los dispositivos en diferentes VLANs pueden comunicarse a través del router.
+
+**Justificación**
+
+Esta prueba asegura que el enrutamiento inter-VLAN (a través de EIGRP en este caso) está configurado correctamente y que los dispositivos en diferentes segmentos de red pueden comunicarse sin problemas.
 
 ## 4. Respuestas a las Preguntas del Procedimiento
-Respuestas a las preguntas formuladas en la guía del laboratorio, relacionadas con la configuración de direccionamiento, servicios y pruebas de conectividad.
+
+**1. Evalúe y configure los servicios de red requeridos para la asignación eficiente del esquema de direccionamiento desarrollado. ¿Se requiere asignación dinámica y/o estática? ¿Dónde? ¿Traducción de direcciones de forma dinámica y/o estático y/o por puertos? ¿En qué terminales se deben configurar los servicios requeridos?**
+
+* Asignación dinámica: Se implementa en las VLANs 20 (Guest), 40 (Internal) y 55 (Servers) para facilitar la gestión de direcciones IP mediante el servicio DHCP. Esto permite que los dispositivos conectados reciban automáticamente una dirección IP, así como las configuraciones de DNS y gateway.
+
+* Asignación estática: Se utiliza para dispositivos críticos como los routers y los servidores (DNS, HTTP, DHCP) que requieren direcciones IP fijas para garantizar la estabilidad y el fácil acceso a sus servicios. Estos dispositivos necesitan direcciones IP estáticas debido a su papel clave en la infraestructura de red.
+
+* Traducción de direcciones (NAT): La traducción de direcciones se realiza de forma dinámica en el router R-SOHO, utilizando NAT para permitir que los dispositivos de la red SOHO accedan a Internet. Las direcciones IP privadas internas se traducen a una única dirección pública proporcionada por el ISP.
+
+Los servicios de DHCP, DNS, y NAT están configurados en el servidor dentro de la VLAN 55 (Servers), y el router R-SOHO maneja la traducción de direcciones y el enrutamiento inter-VLAN.
+
+**2. Realice la asignación eficiente del esquema de direccionamiento desarrollado (tabla de direccionamiento). Verifique que se haya asignado correctamente las direcciones IP a cada uno de las interfaces de red de nodos terminales e intermedios. ¿Qué comando TCP/IP debe utilizar? Capture la verificación realizada.**
+
+Para verificar que los dispositivos han recibido las direcciones IP correctamente a través del servicio DHCP, puedes utilizar el siguiente comando en los clientes (PCs, laptops):
+
+```
+PC> ipconfig
+```
+
+Este comando muestra la dirección IP, la máscara de subred, la puerta de enlace y el servidor DNS asignado.
+
+**Imagen de confirmación**
+
+![ipconfig PC1](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/IPconfig%20de%20PC1.png)
+
+**3. Verifique que se hayan creado y configurado correctamente las VLANs. ¿Qué comando CISCO debe utilizar? Capture la verificación realizada.**
+
+El comando para verificar la correcta creación y configuración de las VLANs en un switch es:
+
+```
+Switch# show vlan brief
+```
+
+Este comando lista las VLANs configuradas y los puertos asignados a cada una.
+
+**Imagen de confirmación del Switch 1**
+
+![show vlan brief](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/switch%20brief.png)
+
+**4. Verifique que haya conectividad entre las PCs y dispositivos móviles pertenecientes a la misma VLAN. ¿Qué comandos TCP/IP debe utilizar? ¿Los PCs y dispositivos móviles tienen conectividad con su puerta de enlace? ¿Por qué? ¿Existe conectividad entre PCs pertenecientes a VLAN distintas? ¿Por qué? Capture la verificación realizada.**
+
+Para verificar la conectividad entre los dispositivos de la misma VLAN, se utiliza el siguiente comando:
+
+```
+PC> ping [IP del otro dispositivo en la misma VLAN]
+```
+
+Para verificar la conectividad con la puerta de enlace:
+
+```
+PC> ping [IP de la puerta de enlace]
+```
+
+Para verificar la conectividad entre VLANs, se realiza un ping entre dispositivos de diferentes VLANs:
+
+```
+PC> ping [IP de un dispositivo en otra VLAN]
+```
+
+**Conectividad en la misma VLAN**
+
+Si los dispositivos en la misma VLAN responden al ping, significa que la segmentación de red funciona correctamente y el tráfico dentro de la VLAN no está bloqueado.
+
+**Conectividad entre VLANs**
+
+Si los dispositivos en diferentes VLANs responden al ping, significa que el enrutamiento inter-VLAN está configurado correctamente y los dispositivos pueden comunicarse entre sí a través del router.
+
+**Imagen de confirmación ping al mismo VLAN del PC1 al PC2**
+
+![ping mismo VLAN](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/ping%20PC1%20misma%20VLAN%20.png)
+
+**Imagen de confirmación ping al diferente VLAN del PC1 al serverDNS**
+
+![ping distinto VLAN](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/ping%20PC1%20otra%20VLAN.png)
+
+**5. Verifique que sea posible hacer Telnet desde un PC a los demás switches y al router R-SOHO. ¿Qué comando TCP/IP debe utilizar? Capture la verificación realizada.**
+
+Para verificar que el acceso Telnet está disponible en los switches y routers, puedes utilizar el siguiente comando desde un PC:
+
+```
+PC> telnet [IP del switch o router]
+```
+
+Si se establece la conexión, significa que Telnet está habilitado y que la autenticación ha sido correcta.
+
+**Imagen de confirmación del telnet**
+
+![telnet router SOHO](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/telnet.png)
+
+**6. Evalúe y configure el protocolo de enrutamiento en las interfaces de red que se requieran. Anexe la evidencia de configuración. ¿En qué interfaces se deben configurar OSPF o EIGRP (no RIP)?**
+
+El protocolo de enrutamiento utilizado en este laboratorio fue EIGRP. Las interfaces que deben ser configuradas con EIGRP son aquellas que están conectadas a subredes internas y enlaces con routers vecinos. La configuración del protocolo de enrutamiento en el router R-SOHO fue:
+
+```
+router eigrp 100
+network 172.22.0.0 0.0.3.255
+network 172.22.4.0 0.0.3.255
+network 172.22.8.0 0.0.0.255
+network 172.22.9.0 0.0.0.255
+network 200.190.6.0
+```
+
+**Imagen de confirmación en cisco de EIGRP del router R_SOHO**
+
+![EIGRP](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/R-SOHO.png)
+
+**7. Todos los usuarios de la red SOHO deben tener acceso a la página web personalizada alojada en el Servidor Web. Las conexiones HTTP se deben realizar desde el puerto 80 y el nombre de dominio será gestionado por el servidor DNS. Este nombre debe tener el siguiente formato: Iniciales_nombres_estudiantes.net (e.g., jmalk.net). Valide que todos los usuarios accedan a la página web. Capture la validación realizada.**
+**Para verificar que los usuarios tienen acceso a la página web alojada en el servidor web, puedes utilizar un navegador web en cualquier dispositivo dentro de la red y acceder a la URL:**
+
+```
+http://[nombre_de_dominio].net
+```
+
+Si la página web se carga correctamente, significa que el servidor DNS está resolviendo correctamente el nombre de dominio y el servidor web está respondiendo a las solicitudes HTTP en el puerto 80.
+
+**Imagen de confirmación de la pagina web**
+
+![pagina web](https://github.com/santiagoguti17/Laboratorio-Redes-SOHO-y-servicios-IPv4/blob/main/imagenes/pagina%20web.png)
+
+**4.1 Preguntas sobre diseño estructurado**
+
+**1. ¿Cuántas subredes necesitas?**
+
+Se requieren cuatro subredes, una para cada VLAN:
+
+* VLAN 20: Dispositivos invitados.
+* VLAN 40: Dispositivos internos.
+* VLAN 55: Servidores y dispositivos TI.
+* VLAN 99: VLAN nativa para administración.
+
+**2. ¿Cuántos dispositivos/hosts necesita cada subred?**
+
+* VLAN 20: 1022 hosts.
+* VLAN 40: 1022 hosts.
+* VLAN 55: 254 hosts.
+* VLAN 99: 254 hosts.
+
+**3. ¿Qué dispositivos/interfaces forman parte de la subred?**
+
+* VLAN 20: PCs y smartphones de invitados.
+* VLAN 40: Laptops, tablets y otros dispositivos internos de los empleados.
+* VLAN 55: Servidores DNS, HTTP, DHCP y dispositivos de TI como impresoras.
+* VLAN 99: Switches y otros dispositivos de administración.
+
+**4. ¿Qué partes de tu red usan direcciones privadas y cuáles usan públicas?**
+
+* Direcciones privadas: Todas las subredes dentro de la red SOHO (VLANs 20, 40, 55 y 99) utilizan direcciones privadas del rango 172.22.x.x.
+* Direcciones públicas: Solo las conexiones hacia el ISP utilizan direcciones públicas (por ejemplo, la interfaz WAN con IP pública como 200.190.6.x).
+
+**5. ¿Dónde deberían conservarse las direcciones?**
+
+Las direcciones privadas deben conservarse para los dispositivos internos (en las VLANs) y solo las conexiones salientes a Internet deben traducirse a una dirección pública mediante NAT en el router R-SOHO. Además, los servidores críticos deben tener direcciones IP estáticas para garantizar su accesibilidad.
+
+**6. ¿Cómo se asignarán las direcciones a los dispositivos/interfaces?**
+* DHCP: Para los dispositivos conectados a las VLANs 20, 40 y 55, el servidor DHCP asignará direcciones IP dinámicas de manera automática.
+* Estática: Los dispositivos clave como los routers y servidores recibirán asignaciones de IP estáticas para asegurar su accesibilidad y estabilidad dentro de la red.
 
 ## 5. Retos Presentados
-Descripción de los principales desafíos encontrados durante el desarrollo de la práctica y cómo fueron superados (e.g., problemas con la configuración EIGRP, VLANs o servicios de red).
+
+Durante el desarrollo de la práctica, se presentaron diversos retos que complicaron el proceso de configuración y puesta en marcha de la red SOHO. A continuación, se describen los principales inconvenientes encontrados y cómo fueron solucionados:
+
+**5.1 Problemas con la Configuración del Wireless LAN Controller (WLC)**
+
+Uno de los mayores desafíos se presentó al configurar el Wireless LAN Controller (WLC). Inicialmente, la versión de Cisco Packet Tracer que estábamos utilizando no reconocía correctamente las interfaces del WLC, lo que causaba que no se pudiera completar la configuración de los puntos de acceso inalámbricos y la red WLAN. Esto impedía la conectividad de los dispositivos móviles con la red.
+
+**Solución:** La solución fue utilizar una versión anterior de Packet Tracer que no presentaba este error. Una vez que realizamos el cambio de versión, el controlador WLC funcionó como se esperaba y pudimos completar la configuración de la red inalámbrica sin mayores inconvenientes.
+
+**5.2 Problemas de Conectividad entre VLANs**
+
+Otro reto surgió al intentar habilitar la conectividad entre dispositivos pertenecientes a diferentes VLANs. Aunque la segmentación de las VLANs se configuró correctamente en los switches, los dispositivos no podían comunicarse entre VLANs. Inicialmente, esto fue causado por un problema en la configuración del enrutamiento inter-VLAN.
+
+**Solución:** El problema se solucionó al revisar la configuración del router R-SOHO y habilitar el enrutamiento inter-VLAN correctamente utilizando el protocolo de enrutamiento EIGRP. Una vez implementado, los dispositivos en diferentes VLANs pudieron comunicarse sin problemas.
+
+**5.3 Problemas en la Asignación de Direcciones IP mediante DHCP**
+
+Durante las pruebas iniciales, algunos dispositivos no recibían direcciones IP correctas asignadas por el servidor DHCP. Después de investigar el problema, descubrimos que el rango de direcciones IP configurado para una de las VLANs no coincidía con la máscara de subred asignada, lo que provocaba errores en la asignación.
+
+**Solución:** El problema fue resuelto ajustando los rangos de direcciones IP y las máscaras de subred en el servidor DHCP para que coincidieran correctamente con las VLANs configuradas. Tras la corrección, los dispositivos comenzaron a recibir direcciones IP válidas y la red operaba de manera estable.
 
 ## 6. Conclusiones
-Resumen de las conclusiones obtenidas del ejercicio, resaltando las lecciones aprendidas y las recomendaciones para futuras implementaciones de redes similares.
+
+La implementación de la red SOHO descrita en este proyecto ha sido un ejercicio clave para reforzar los conocimientos sobre redes locales y su interconexión con redes externas, así como sobre la gestión de servicios esenciales como DHCP, DNS, HTTP y el enrutamiento dinámico mediante EIGRP. A lo largo de la práctica, se lograron importantes aprendizajes y se enfrentaron retos que permitieron profundizar en la comprensión de las tecnologías involucradas.
+
+Entre los logros más significativos, se destaca la correcta configuración de VLANs, lo que permitió segmentar de manera eficiente el tráfico de la red, mejorando tanto la seguridad como el rendimiento. La configuración del protocolo de enrutamiento EIGRP facilitó la comunicación inter-VLAN, garantizando la conectividad entre dispositivos en diferentes subredes y proporcionando una gestión dinámica del enrutamiento en la red SOHO.
+
+La configuración de servicios como DHCP y DNS también fue fundamental para la automatización y administración de direcciones IP y resolución de nombres de dominio, permitiendo una experiencia de red fluida para los usuarios. Por otro lado, el despliegue del servidor HTTP y su correcta integración con el servicio DNS permitió a todos los usuarios de la red acceder a la página web personalizada, cumpliendo así con los requisitos del laboratorio.
+
+Finalmente, a pesar de los retos presentados, como los problemas de compatibilidad con el WLC y las dificultades iniciales con el enrutamiento inter-VLAN, el equipo fue capaz de superarlos mediante soluciones prácticas, como el uso de versiones anteriores de Packet Tracer y ajustes en la configuración del router.
+
+En conclusión, la red SOHO fue implementada de manera exitosa, y los resultados obtenidos demuestran la capacidad de integración de diferentes tecnologías de red para ofrecer una solución completa y funcional. Este ejercicio no solo refuerza los conocimientos adquiridos, sino que también destaca la importancia de la resolución de problemas y la adaptabilidad en entornos de red reales.
 
 ## 7. Referencias
-Listado de referencias utilizadas para el desarrollo del laboratorio, citadas en el formato IEEE.
+
+[1] Cisco Systems, "Cisco Packet Tracer," Cisco Networking Academy. [Online]. Available: https://www.netacad.com/courses/packet-tracer
+
+[2] Cisco Systems, "Configuring EIGRP Routing Protocol," Cisco Documentation. [Online]. Available: https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/16406-eigrp-toc.html
+
+[3] J. F. Kurose, K. W. Ross, "Computer Networking: A Top-Down Approach," 7th ed., Pearson, 2017.
+
+[4] "Subnetting and VLSM Guide," [Online]. Available: https://www.subnettingpractice.com/
+
+[5] "Best Practices for Wireless LAN Controllers," Cisco, [Online]. Available: https://www.cisco.com/c/en/us/products/wireless/controllers/index.html
