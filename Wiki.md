@@ -9,11 +9,11 @@ Durante el proceso, se configuraron y verificaron las VLANs, la asignación de d
 ## **1. Introducción**
 En el contexto de las redes empresariales y domésticas de pequeña oficina u oficina en casa (SOHO), es fundamental diseñar e implementar infraestructuras de red que soporten servicios básicos y avanzados de comunicación de datos. El presente laboratorio tiene como objetivo consolidar los conocimientos relacionados con la construcción y configuración de redes SOHO, utilizando tecnologías LAN, WLAN y WAN, interconectadas a través de la pila de protocolos IPv4 [1].
 
-El laboratorio se desarrolló utilizando el simulador Cisco Packet Tracer, que permite emular la topología física y lógica de la red, así como configurar los dispositivos de red como switches, routers, controladores inalámbricos, puntos de acceso y dispositivos terminales. Las redes implementadas están basadas en el protocolo de enrutamiento EIGRP para la distribución y administración del tráfico IP, asegurando conectividad eficiente entre las diversas subredes.
+El laboratorio se desarrolló utilizando el simulador Cisco Packet Tracer, que permite emular la topología física y lógica de la red, así como configurar los dispositivos de red como switches, routers, controladores inalámbricos, puntos de acceso y dispositivos terminales. Las redes implementadas están basadas en el protocolo de enrutamiento EIGRP para la distribución y administración del tráfico IP, asegurando conectividad eficiente entre las diversas redes.
 
 El ejercicio plantea el desarrollo de una topología de red que incluye múltiples VLANs (Virtual LANs), cada una con diferentes requerimientos de capacidad. En particular, las VLANs 20 y 40 requieren admitir hasta 1022 dispositivos cada una, mientras que las VLANs 55 y 99 están destinadas a un máximo de 254 dispositivos cada una. A cada VLAN se le asignó un esquema de direccionamiento IPv4 adecuado, y se implementaron servicios esenciales como DHCP, DNS, y HTTP, junto con la traducción de direcciones de red (NAT) para la gestión de las conexiones a internet.
 
-El protocolo de enrutamiento EIGRP se seleccionó por su capacidad para optimizar el enrutamiento en redes de tamaño mediano a grande, como las que típicamente se encuentran en entornos SOHO. El enrutamiento dinámico garantiza que los paquetes IP sean correctamente encaminados entre las distintas VLANs y redes externas, sin necesidad de configuraciones estáticas de rutas [2].
+El protocolo de enrutamiento EIGRP se seleccionó por su capacidad para optimizar el enrutamiento en redes de tamaño mediano a grande, como las que típicamente se encuentran en entornos SOHO. El enrutamiento dinámico garantiza que los paquetes IP sean correctamente encaminados entre las distintas redes externas, sin necesidad de configuraciones estáticas de rutas [2].
 
 Finalmente, se configuró un servidor web accesible a través de un nombre de dominio gestionado por un servidor DNS dentro de la red SOHO. Este servicio de navegación basado en HTTP permite a todos los usuarios de la red acceder a una página web personalizada, simulando un entorno empresarial básico donde los servicios de red se integran de manera fluida.
 
@@ -62,7 +62,7 @@ La topología de red fue configurada en Cisco Packet Tracer siguiendo las especi
 **Routers:**
 
 Se utilizaron routers Cisco 2811 en las ubicaciones R-SOHO y R-Servers, así como en las conexiones con el ISP.
-Los routers están conectados entre sí mediante enlaces WAN simulados en Cisco Packet Tracer. La configuración incluyó el protocolo EIGRP como enrutamiento dinámico para la gestión eficiente del tráfico entre las diferentes subredes [2].
+Los routers están conectados entre sí mediante enlaces WAN simulados en Cisco Packet Tracer. La configuración incluyó el protocolo EIGRP como enrutamiento dinámico para la gestión eficiente del tráfico entre las diferentes redes [2].
 
 Switches:
 
@@ -184,7 +184,7 @@ network 11.31.11.4 0.0.0.3
 
 **2.4.4 Configuración del Router R_Servers**
 
-El router R-Servers conecta la red SOHO con los servidores de DNS y Web. Su configuración EIGRP permite la propagación de rutas dentro del segmento de servidores [2]:
+El router R-Servers conecta la red SOHO con los servidores de DNS y Web. Su configuración EIGRP permite la propagación de paquetes dentro del segmento de servidores [2]:
 
 Configuración de EIGRP en R-Servers:
 
